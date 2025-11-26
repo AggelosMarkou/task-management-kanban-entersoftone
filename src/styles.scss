@@ -1,1 +1,43 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+
+
+:root {
+  --white-app-color: #FFFFFF;
+  --black-text-color: #212121;
+  --light-background-color: #F0F8FF;
+  --kanban-col-background-color: #E8F0FF;
+  --blue-basic-color: #0E89D0;
+  --grey-text-color: #707070;
+
+  --todo-color: #830ED0;
+  --inprogress-color: #DC782C;
+  --inreview-color: #0E89D0;
+  --completed-color: #098404;
+
+  --delete-task-button-color: #932222;
+
+}
+
+@font-face {
+  font-family: 'SF Pro Text';
+  src: url('/assets/fonts/SF_Pro_Text_Regular.ttf') format('truetype');  font-weight: normal;
+  font-style: normal;
+}
+
+html, body { height: 100%; }
+body, html {
+  font-family: 'SF Pro Text', sans-serif;
+  margin: 0;
+  padding: 0;
+
+}
+
+.mat-mdc-standard-chip {
+  border-radius: 12px !important;
+}
+
+.mat-mdc-dialog-container .mdc-dialog__surface {
+    border-radius: 12px !important;
+}

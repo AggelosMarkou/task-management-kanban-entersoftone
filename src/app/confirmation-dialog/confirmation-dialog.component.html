@@ -1,0 +1,14 @@
+<button matIconButton aria-label="close" class="close-button" mat-dialog-close>
+        <mat-icon>close</mat-icon>
+</button><img class="trash-icon" src="/assets/images/delete/trash.png" alt="trash" width="100" height="100"/>
+<h2 class="WarningMessage" mat-dialog-title>Διαγραφή;</h2> 
+<div *ngIf="data.type === 'delete'">
+  <mat-dialog-content class="dialog-content">
+    Είστε σίγουροι/ες πως επιθυµείτε να διαγράψετε το τασκ "{{data.task_name}}";
+  </mat-dialog-content>
+  <mat-dialog-actions align="center">
+    <button mat-button mat-dialog-close class="negative-btn" (click)="this.cancel()">Ακύρωση</button>
+    <button mat-button mat-dialog-close class="positive-btn" (click)="this.confirm()">Επιβεβαίωση</button>
+  </mat-dialog-actions>
+</div>
+

@@ -1,0 +1,122 @@
+<mat-card class="kanban-board-card">
+  <mat-card-content class="board-grid">
+
+    <mat-card class="column-card to-do-col" appearance="outlined">
+      <mat-card-header>
+        <mat-card-title>To Do</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        @for(toDoTask of toDoTasks; track toDoTask._id) {
+        <mat-card class="task-category-card">
+          <mat-card-content class="task-title">{{toDoTask.title}}</mat-card-content>
+          <mat-card-content class="chip"> <mat-chip>{{toDoTask.tag}}</mat-chip></mat-card-content>
+          
+          <div class="priority-icon">
+            <img src="/assets/images/priority/fire.png" alt="Priority" width="20" height="20">
+          </div>
+          <div class="priority-scale">
+            {{toDoTask.priority}}
+          </div>
+
+          <div class="delete-icon">
+            <input type="image" (click)="openConfirmationDialog(false, 'delete', toDoTask._id, toDoTask.title)" src="/assets/images/delete/trash.png" alt="Delete" width="20" height="20"/>
+          </div>
+          
+          <div class="move-status-toDo-icon">
+            <input type="image" (click)="moveTask(toDoTask._id, 'in_progress')" src="/assets/images/arrows/right/right-arrow.png" alt="Next" width="21" height="21"/>
+          </div>
+        </mat-card>
+        }
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="column-card in-progress-col" appearance="outlined">
+      <mat-card-header>
+        <mat-card-title>In Progress</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        @for(inProgressTask of inProgressTasks; track inProgressTask._id) {
+        <mat-card class="task-category-card">
+          <mat-card-content class="task-title">{{inProgressTask.title}}</mat-card-content>
+          <mat-card-content class="chip"> <mat-chip>{{inProgressTask.tag}}</mat-chip></mat-card-content>
+
+          <div class="priority-icon">
+            <img src="/assets/images/priority/fire.png" alt="Priority" width="20" height="20">
+          </div>
+          <div class="priority-scale">
+            {{inProgressTask.priority}}
+          </div>
+
+          <div class="delete-icon">
+            <input type="image" (click)="openConfirmationDialog(false, 'delete', inProgressTask._id, inProgressTask.title)" src="/assets/images/delete/trash.png" alt="Delete" width="20" height="20"/>
+          </div>
+          <div class="move-status-right-icon">
+            <input type="image" (click)="moveTask(inProgressTask._id, 'in_review')" src="/assets/images/arrows/right/right-arrow.png" alt="Next" width="21" height="21"/>
+          </div>
+          <div class="move-status-left-icon">
+            <input type="image" (click)="moveTask(inProgressTask._id, 'to_do')" src="/assets/images/arrows/left/left-arrow.png" alt="Prev" width="20" height="20"/>
+          </div>
+        </mat-card>
+        }
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="column-card in-review-col" appearance="outlined">
+      <mat-card-header>
+        <mat-card-title>In Review</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        @for(inReviewTask of inReviewTasks; track inReviewTask._id) {
+        <mat-card class="task-category-card">
+          <mat-card-content class="task-title">{{inReviewTask.title}}</mat-card-content>
+          <mat-card-content class="chip"> <mat-chip>{{inReviewTask.tag}}</mat-chip></mat-card-content>
+
+          <div class="priority-icon">
+            <img src="/assets/images/priority/fire.png" alt="Priority" width="20" height="20">
+          </div>
+          <div class="priority-scale">
+            {{inReviewTask.priority}}
+          </div>
+
+          <div class="delete-icon">
+            <input type="image" (click)="openConfirmationDialog(false, 'delete', inReviewTask._id, inReviewTask.title)" src="/assets/images/delete/trash.png" alt="Delete" width="20" height="20"/>
+          </div>
+          <div class="move-status-right-icon">
+            <input type="image" (click)="moveTask(inReviewTask._id, 'completed')" src="/assets/images/arrows/right/right-arrow.png" alt="Next" width="21" height="21"/>
+          </div>
+          <div class="move-status-left-icon">
+            <input type="image" (click)="moveTask(inReviewTask._id, 'in_progress')" src="/assets/images/arrows/left/left-arrow.png" alt="Prev" width="20" height="20"/>
+          </div>
+        </mat-card>
+        }
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="column-card completed-col" appearance="outlined">
+      <mat-card-header>
+        <mat-card-title>Completed</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        @for(completedTask of completedTasks; track completedTask._id) {
+        <mat-card class="task-category-card">
+          <mat-card-content class="task-title">{{completedTask.title}}</mat-card-content>
+          <mat-card-content class="chip"> <mat-chip>{{completedTask.tag}}</mat-chip></mat-card-content>
+
+          <div class="priority-icon">
+            <img src="/assets/images/check/check.png" alt="Check" width="20" height="20">
+          </div>
+          <div class="priority-scale">
+            {{completedTask.priority}}
+          </div>
+
+          <div class="delete-icon-completed">
+            <input type="image" (click)="openConfirmationDialog(false, 'delete', completedTask._id, completedTask.title)" src="/assets/images/delete/trash.png" alt="Delete" width="20" height="20"/>
+          </div>
+        </mat-card>
+        }
+      </mat-card-content>
+    </mat-card>
+
+  </mat-card-content>
+
+</mat-card>

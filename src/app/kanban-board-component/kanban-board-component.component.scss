@@ -1,0 +1,110 @@
+.kanban-board-card {
+  margin: 24px;
+  border-radius: 12px;
+}
+
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.column-card {
+  width: 100%;
+  min-height: 500px;
+  background-color: var(--kanban-col-background-color);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+}
+
+.to-do-col mat-card-header { 
+  background-color: var(--todo-color); 
+  color: white; 
+  border-radius: 12px 12px 0 0; 
+}
+.in-progress-col mat-card-header { 
+  background-color: var(--inprogress-color); 
+  color: white; 
+  border-radius: 12px 12px 0 0; }
+.in-review-col mat-card-header { 
+  background-color: var(--inreview-color); 
+  color: white; 
+  border-radius: 12px 12px 0 0; }
+.completed-col mat-card-header { 
+  background-color: var(--completed-color); 
+  color: white; 
+  border-radius: 12px 12px 0 0; 
+}
+
+.task-category-card {
+  position: relative; 
+  margin-top: 16px;
+  padding-bottom: 60px; 
+  border-radius: 12px;
+  
+  
+  .task-title {
+    font-weight: bold;
+    margin-bottom: 8px;
+  }
+}
+
+.chip {
+  margin-top: 4px;
+}
+
+
+.priority-icon, .priority-scale, 
+.delete-icon, .delete-icon-completed,
+.move-status-toDo-icon, .move-status-right-icon, .move-status-left-icon {
+  
+  background-color: var(--light-background-color); 
+  height: 32px;
+  min-width: 32px;
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  position: absolute;
+  bottom: 16px; 
+  border-radius: 6px;
+  
+  input {
+    outline: none;
+    cursor: pointer;
+  }
+}
+
+.priority-scale {
+  width: auto;
+  padding: 0 8px;
+  font-weight: bold;
+}
+
+
+
+.priority-icon {
+  left: 16px;
+}
+.priority-scale {
+  left: 56px;
+}
+
+
+.to-do-col {
+  .move-status-toDo-icon { right: 16px; }
+  .delete-icon { right: 56px; }
+}
+
+.in-progress-col, .in-review-col {
+  .move-status-right-icon { right: 16px; }
+  .move-status-left-icon { right: 56px; }
+  .delete-icon { right: 96px; }
+}
+
+.completed-col {
+  .delete-icon-completed { right: 16px; }
+}
